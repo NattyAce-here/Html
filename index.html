@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learn HTML - Guide & Reference</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #451952, #912BBC, #FF6E31);
+      background-size: 600% 600%;
+      animation: bgMove 15s ease infinite;
+      color: #f8f8f8;
+      min-height: 100vh;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    .login-box {
+      background: rgba(60, 30, 60, 0.95);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 102, 51, 0.3);
+      margin-top: 100px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .login-box h2 {
+      color: #FFD700;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px #ffae00;
+    }
+
+    .login-box input {
+      width: 80%;
+      padding: 0.9rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .login-box button {
+      margin-top: 1.5rem;
+      padding: 0.9rem 2rem;
+      background-color: #FF6E31;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 0 12px #ff6e31;
+    }
+
+    .login-box button:hover {
+      background-color: #e6581c;
+    }
+
+    .content {
+      display: none;
+      margin-top: 3rem;
+    }
+
+    h1, h2, h3 {
+      color: #FFD700;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px #ffae00;
+    }
+
+    .intro {
+      background: rgba(80, 30, 60, 0.9);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+      box-shadow: 0 0 10px rgba(255, 180, 0, 0.15);
+      backdrop-filter: blur(6px);
+    }
+
+    .intro p {
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: #FFA500;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(60, 20, 40, 0.95);
+      box-shadow: 0 0 15px rgba(255, 120, 0, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+
+    th, td {
+      border: 1px solid #444;
+      padding: 1rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #FF6E31;
+      color: #fff;
+      text-shadow: 0 0 5px #000;
+    }
+
+    tr:nth-child(even) {
+      background-color: rgba(50, 20, 40, 0.8);
+    }
+
+    code {
+      color: #FFD700;
+      background: #29161c;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    @media (max-width: 768px) {
+      .login-box input, .login-box button {
+        width: 100%;
+      }
+
+      table {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- LOGIN BOX -->
+    <div class="login-box" id="loginBox">
+      <h2>Login / Sign Up</h2>
+      <p>Enter your username to begin learning HTML in a fun, visual way</p>
+      <input type="text" id="username" placeholder="Username" />
+      <br />
+      <button onclick="login()">Enter</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content" id="mainContent">
+      <h1>🔥 What is HTML?</h1>
+      <div class="intro">
+        <p><span class="highlight">HTML</span> stands for <strong>HyperText Markup Language</strong>. It is used to create webpages by structuring content like text, images, and links.</p>
+        <p><span class="highlight">Where is it used?</span> HTML is used in almost every website, blog, web app, form, and even browser-based games. It forms the structure for all web content.</p>
+        <p><span class="highlight">Why is it important?</span> Without HTML, websites cannot exist. It is the first language every web developer must learn. It works with CSS (for styling) and JavaScript (for interactivity).</p>
+      </div>
+
+      <h2>📘 Important HTML Tags & Their Meaning</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tag</th>
+            <th>What It Does</th>
+            <th>Explanation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;!DOCTYPE html&gt;</code></td>
+            <td>Defines HTML5 document</td>
+            <td>Tells the browser this is an HTML5 page. Always the first line.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;html&gt;</code></td>
+            <td>Wraps entire HTML document</td>
+            <td>All your HTML code goes inside this tag.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;head&gt;</code></td>
+            <td>Contains metadata</td>
+            <td>Info like title, CSS, meta tags, links are put here.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;title&gt;</code></td>
+            <td>Title of the page</td>
+            <td>Appears in the browser tab.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;body&gt;</code></td>
+            <td>Main content area</td>
+            <td>Everything visible to the user is inside this tag.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;h1&gt; to &lt;h6&gt;</code></td>
+            <td>Headings</td>
+            <td><code>&lt;h1&gt;</code> is biggest, <code>&lt;h6&gt;</code> is smallest.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;p&gt;</code></td>
+            <td>Paragraph</td>
+            <td>Used to write text content in paragraphs.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;br&gt;</code></td>
+            <td>Line break</td>
+            <td>Moves content to the next line.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;hr&gt;</code></td>
+            <td>Horizontal line</td>
+            <td>Inserts a horizontal divider.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;a href=""&gt;</code></td>
+            <td>Link</td>
+            <td>Creates hyperlinks to other pages or websites.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;img src=""&gt;</code></td>
+            <td>Image</td>
+            <td>Displays images. Requires image URL in <code>src</code>.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></td>
+            <td>Lists</td>
+            <td><code>ul</code> is bullet list, <code>ol</code> is numbered, <code>li</code> is list item.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;div&gt;</code></td>
+            <td>Block container</td>
+            <td>Groups sections of code. Useful for layout and styling.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;span&gt;</code></td>
+            <td>Inline container</td>
+            <td>Wraps text for styling without breaking layout.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;button&gt;</code></td>
+            <td>Forms & Inputs</td>
+            <td>Used for collecting user data like login, search, contact.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code>, <code>&lt;th&gt;</code></td>
+            <td>Tables</td>
+            <td>Used to show data in rows and columns.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;style&gt;</code></td>
+            <td>CSS Styles</td>
+            <td>Lets you write CSS inside HTML.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;script&gt;</code></td>
+            <td>JavaScript</td>
+            <td>Lets you write or link JS for logic and interactivity.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const username = document.getElementById("username").value.trim();
+      if (username === "") {
+        alert("Please enter a username.");
+        return;
+      }
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+    }
+  </script>
+</body>
+</html>
